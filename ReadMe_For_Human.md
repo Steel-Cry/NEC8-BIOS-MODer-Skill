@@ -6,7 +6,7 @@
 
 NEC8/m720q及其姊妹机型专用的BIOS修改技能包，可以更改语言、解锁BIOS隐藏项目，也可以将一些设置项目转移到一级菜单。
 
-A BIOS modification skill pack made for the NEC8 and its sibling models. It can change the BIOS language, unlock hidden BIOS items, and move some settings to the top-level menu.
+A BIOS modification skill pack made for the NEC8/m720q and its sibling models. It can change the BIOS language, unlock hidden BIOS items, and move some settings to the top-level menu.
 
 还附赠一个增强泛化能力的辅助技能包，建议非必要情况不要交给AI，留着备用就好。
 
