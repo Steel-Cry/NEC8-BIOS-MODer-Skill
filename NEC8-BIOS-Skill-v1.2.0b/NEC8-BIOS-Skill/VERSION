@@ -1,0 +1,5 @@
+v1.2.0b
+Author: @Steel_Cry
+DeepSeek V4.1-Flash-1214 (maintenance; v1.1.0 baseline by DeepSeek V4.1-Flash-1017)
+2026-12-16
+status: v1.2.0b maintenance - adds LICENSE (CC BY-NC-SA 4.0) to the package/zip and syncs the version suffix to BIOS-Skill-Forge v0.2.2b; v1.2.0a synced the version suffix; v1.2.0 added author credit @Steel_Cry; no 47-edit table / recovery image / CLI changes; IFR pointer and research-mode boundary from v1.1.14 remain; on-machine verification is still incomplete and open for the community

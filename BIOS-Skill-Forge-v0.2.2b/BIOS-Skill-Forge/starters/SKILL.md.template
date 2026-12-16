@@ -1,0 +1,79 @@
+---
+name: {{platform-bios-mod}}
+description: {{one sentence: modify a specific platform/firmware version's full dump; generate image only; requires a known-good full image (source/identity rules in references/PLATFORM.md) and a hardware programmer; never flashes}}
+---
+
+# {{Platform / Model}} BIOS 修改 skill · {{version}}
+
+> 适用范围：{{model}} / {{BIOS family/version}} / {{chip count and size}} / {{region constraints}}。
+> 不适用：{{unsupported versions, chip layouts, models}}。
+> 只生成镜像，不刷写。
+
+## 0. 最先确认
+
+- 机器型号/BIOS 版本：
+- 物理芯片数量/容量：
+- 输入 dump 来源/具体路径：
+- 目标与不做清单：
+- 缺任何关键信息就停；不要用猜测补。
+
+## 1. 硬规则
+
+1. 只处理：{{exact platform and firmware range}}；
+2. 只做用户明确要求的修改；
+3. 旧字节断言失败、平台不符、结构不支持时停止且不落盘；
+4. 不改 {{frozen regions}} / {{frozen tables}}；
+5. 输出路径不能等于输入路径；
+6. 不刷写；硬件由人类负责；
+7. 不把未验证说成已验证；
+8. 不包含真实身份/第三方 dump 数据。
+
+## 2. 完成判据（DoD）
+
+- [ ] 前置自检通过；
+- [ ] {{input checks}}；
+- [ ] 修改表/工具验证通过；
+- [ ] 身份/语言/其他不变量符合要求；
+- [ ] 输出复核；
+- [ ] manifest/rollback/人工待办；
+- [ ] 刷后回读与复核（如有人类回读）。
+
+## 3. 流程
+
+1. 确认硬件/输入；
+2. 运行前置检查；
+3. 只读诊断；
+4. 确认需求与等长/约束；
+5. 生成镜像；
+6. 复核与交付；
+7. 人类刷写/回读；
+8. 回读验证。
+
+## 4. 命令/文件
+
+| 目的 | 命令/文件 |
+|---|---|
+| {{...}} | {{...}} |
+
+## 5. 停点
+
+| 情况 | 动作 |
+|---|---|
+| 不支持平台/版本/芯片 | 停，说明不适用 |
+| 关键字节不匹配 | 停，不尝试别的表 |
+| 证据不足 | 报告未知，不猜 |
+| 需要改冻结内容 | 停，走新版本 |
+
+## 6. 证据与已知限制
+
+- 已验证：{{...}}
+- 离线验证：{{...}}
+- 代码/IFR 证据：{{...}}
+- 作者陈述/未验证：{{...}}
+- 已撤回：{{...}}
+
+## 7. 参考
+
+- `references/`
+- `examples/GOOD_SESSION.md`
+- `references/CLAIMS.md`

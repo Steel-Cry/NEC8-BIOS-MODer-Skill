@@ -1,0 +1,39 @@
+# {{Platform}} BIOS Skill
+
+> 一个给 AI 用的、只针对 {{platform/version}} 的 BIOS 修改 skill。
+> 只生成镜像；不刷写；不保证任何其它机型/版本。
+
+## 支持
+
+- 机型：{{...}}
+- BIOS：{{...}}
+- 芯片：{{...}}
+- 输入：{{...}}
+
+## 不支持 / 边界
+
+- {{...}}
+- {{...}}
+
+## 安装与使用
+
+1. 解压；
+2. 让 AI 读 `SKILL.md` 和 `references/`；
+3. 提供自己的 dump；按 AI 要求确认硬件；
+4. 依需求生成镜像；
+5. 人类负责刷写、回读和恢复。
+
+## 自检
+
+```text
+{{preflight command / checklist}}
+```
+
+## 已知限制
+
+- {{...}}
+- {{...}}
+
+## 证据等级
+
+见 `references/CLAIMS.md` / `references/TEST_RESULTS.md`；不要把“代码/IFR 层面”当成“真机已验证”。

@@ -1,0 +1,83 @@
+# 断言清单（每条话凭什么是真的）
+
+> 给调用本 skill 的 AI：**文档里的每个断言都该有出处**。
+> 这一页把主要断言列出来，标明它是"真机实测 / 离线可复现 / 代码可查 / 官方文档 / 尚未验证"。
+> 标着 **未验证** 或 **继承未查** 的句子，不要当事实用——它是待办，不是结论。
+
+## 证据等级
+
+| 记号 | 意思 |
+|---|---|
+| **真机** | 在作者那台 NEC8/M720q（79A）上刷入或观察过；**单台**，不代表所有机器 |
+| **离线** | 用随包工具或 `selftest` / `preflight` 可复现，与硬件无关 |
+| **代码** | 读 `scripts/`、`tools/` 即可确认 |
+| **官方** | 厂商/标准文档（链接见 `GLOSSARY.md` 末尾） |
+| **未验证** | 明确没做过；文档里也写着"未验证" |
+| **会话记录** | 当时的会话记录里能查到（设计过程证据）；**不等于技术事实已独立验证** |
+| **继承未查** | 从旧版文档抄下来、**没回头核对过**——这类要补证据或改口 |
+
+## 主要断言
+
+| # | 断言 | 出处 | 等级 | 备注 |
+|---|---|---|---|---|
+| 1 | 只支持 M1UKT **79A**、单芯片 16 MiB；77A 拒绝 | `SKILL.md` §1、`PLATFORM.md` | **代码** + **离线** | `plan` 判 `platform`、退出 2 |
+| 2 | 77A 是**旧版本**，不是另一种机型；需官方升级到 79A | `PLATFORM.md` | **代码**（版本串判定） | 补丁表只在 79A 上验证 |
+| 3 | M720 与 **M920 系列共用同一个 BIOS 包**（M1UKT 79A） | `PLATFORM.md` | **官方** | 联想 DS503907，版本 M1UKT79A/1.0.0.121 |
+| 4 | M920 具体机型**未逐台验证** | `PLATFORM.md`、`README.md` | **未验证** | 同包 ≠ 每台 dump 等价；仍先 `plan` |
+| 5 | 47 条补丁 = 7 解锁 + 1 压 PPR + 39 字节重绑定 | `FIELDS.md` §47 | **离线**（`selftest` 反向/正向回到 `fb29b5e3…`） | 字节管线可复现 |
+| 6 | `patch` 只改 47 字节，NVRAM / 身份 / 语言不动 | `SKILL.md` §4、`GOOD_SESSION.md` | **离线** | 产物哈希可核对 |
+| 7 | 三个开关（`Above 4GB` / `CFG Lock` / `PROCHOT`）**解锁后出现、可调**；按原理只做劫持也能调到（本包没试过） | `SHOWCASE.md` §一 | **真机**（截图）+ **代码** | 解锁不是唯一前提 |
+| 8 | 这三项被**劫持**到高级菜单首页（只是换位置）；**劫持不会删原选项** | `GLOSSARY.md`、`INTERNALS.md` | **代码**（IFR 操作数）+ **真机** | 原选项仍在固件里 |
+| 8b | 官方固件里同一变量（`VarOffset 0x1326`）挂两个问题：`CSM Support`（QID `0x2839`，SuppressIf 隐藏）
+  + `CSM`（QID `0x29F8`，Startup 页） | `GLOSSARY.md`、`SHOWCASE.md` §一、`FIELDS.md` | **离线/代码**（IFR 文本 + 字节；会话一核对，本机未复跑） | CSM 本身未被本包改动 |
+| 8c | 本包的劫持手法**来自 CSM 这个发现**：用户先提假设 → AI 在 IFR 里查到 CSM 两个问题同一 `varoffset` → 随即提出“改可见问题的 VarOffset” | 原始会话 `default-workspace/session-d888b95c…`（turn 29, step 6, seq 2479） | **会话记录** | 原话：*we can repurpose existing visible questions by changing their VarOffset (2 bytes)* |
+| 9 | `Above 4G` 已用 **DG1** 实测生效 | `PREFLIGHT.md`、`FIELDS.md` | **真机**（单张显卡） | 其余重绑定目标未逐一上机 |
+| 10 | 重绑定后 **CSM=开启** 时 `Above 4G` 不再自动置灰 | `FIELDS.md`（R2） | **真机** | 要生效必须手动关 CSM |
+| 11 | 两个 PPR 相关项（`SMT`、`Lenovo DRAM PPR Tool`）普通用户用不上 | `README.md`、`GLOSSARY.md` | **官方**（PPR=Post Package Repair）+ **代码** | 一个是返修行修复工具，一个被压回 |
+| 12 | `SMT` 是内存自愈/PPR 项，**不是超线程** | `GLOSSARY.md` | **官方**（专利 CN115705261A） | 超线程是另一项 |
+| 13 | 中文**真机验证**；英文可恢复；法语内建但实验性 | `PREFLIGHT.md` | **真机**（中文）+ **未验证**（其他语言） | `--language-menu` 已禁用 |
+| 14 | UUID 显式值**真机通过** | `PREFLIGHT.md` | **真机** | `12345678-1234-5678-9abc-def012345678` |
+| 15 | `identity` 新代码**离线验证**，未做"改新值→刷入"的 A/B | `PREFLIGHT.md` | **离线** + **未验证**（上机） | 别当成"全链路真机验证" |
+| 16 | `SerialNUM` 必须等于机型+序列号，不一致拒绝 | `SKILL.md` §1、`FIELDS.md` | **代码** | 写完校验 |
+| 17 | 等长替换：比的是**旧文本字符数**，不是槽宽 | `FIELDS.md`、`GLOSSARY.md` | **代码**（`check_equal_lengths()`） | 底包 `sku=9/12` 即此 |
+| 18 | 底包身份已规范化为 `PC-MKMNEC888`；两个 10B 副本仍是 `888888888` | `recovery/README.md`、`HANDOFF.md` | **离线**（`plan` 可看） | 槽宽差异导致，修不掉 |
+| 19 | 底包改身份需要 `--allow-unequal-length` / `--allow-partial` | `recovery/README.md` | **代码** + **离线** | AI 不得主动建议 |
+| 20 | 首次开机 Setup 默认值**已停用**（固件会覆盖） | `PREFLIGHT.md`、`SKILL.md` | **真机**观察 | 刷后手动设 |
+| 21 | `plan` / `verify-readback` / `map` / `same` 离线可用 | `PREFLIGHT.md` | **离线** | 可随时复跑 |
+| 22 | `plan` 在**布局不支持**（79A 但 Setup 读不出）时退出 2 并打印 `not evaluated`（v1.0.4 起）；**非 79A** 也必须退出 2（v1.0.20 修回） | `PLATFORM.md`、`scripts/regress.py` | **代码 + 随包回归（两类路径都测）** | 旧版会退 0，别混 |
+| 23 | 不支持 EFI 标准压缩 `ctype=1` | `PLATFORM.md` | **代码**（`ffsdiff` 抛 `UnsupportedSection`） | 遇到时 `plan` 报 not evaluated |
+| 24 | 创造模式**已放弃**；`recovery/` 是它唯一产物+人工修复 | `PREFLIGHT.md`、`GLOSSARY.md` | **作者陈述** | 只成功过一例 |
+| 25 | `recovery/` 底包可靠性**未验证**、仅最后手段 | `README.md`、`recovery/README.md` | **未验证** | 曾有单次点亮记录 |
+| 26 | 包除 `recovery/` 外**不含用户/机器唯一标识或私密 NVRAM**；公开型号可引用（如 `PC-MKM21CZG4`） | `README.md`、`references/MODELS.md` | **代码/清单** | 发布前检查序列号/UUID/MAC/OA3/SSID；公开机型族/配置型番不算私密数据 |
+| 27 | `preflight` 21 项 / `selftest` 8 项 / `regress` 19 项 | `PREFLIGHT.md` | **离线**（可复跑） | 只证"包、管线、CLI 门槛没变"；坏 Setup 夹具走“Setup 找不到”分支，`UnsupportedSection`（如 ctype=1）分支未单独覆盖；截断序列号的 `--sku` 与已打补丁镜像的 `--lang` 守卫已由 regress 覆盖 |
+| 28 | 行为验收：3 模型 × 5 需求全过 | `TEST_RESULTS.md` | **离线**（记录在 `试用记录_V11`） | 比哈希，不看自述 |
+| 29 | "M920q 同 79A" 最早出现于 v0.9.0（V30 README） | `HANDOFF.md` v1.0.12 | **历史** | 当时**未查证**；v1.0.12 才补官方来源 |
+| 30 | 47 条偏移**真机只验了少数项**（菜单、PPR、Above 4G、UUID、中文） | `PREFLIGHT.md` 证据表 | **真机**（少数）+ **未验证**（多数） | 别外推 |
+| 31 | `verify-readback` 只保证 NVRAM 之外一致；身份/语言在 NVRAM 内，刷后还要 `plan <回读>` 核对 | `SKILL.md` §2/§3.5、`bioskit.py` | **代码 + 离线** | 不能把它当成整片逐字节比对 |
+| 32 | `--sku` 守卫拒绝“当前槽等于序列号或其截断前缀”的写入 | `kitlib.py`、`scripts/regress.py` | **代码 + 离线**（19 项含夹具） | 精确匹配与截断前缀都覆盖；`plan` 已显示 `unverified` 时仍应停下 |
+| 33 | 已 47/47 的镜像带 `--lang` / `--language-menu` 时必须非 0 退出、不写输出；语言改用 `lang` | `bioskit.py`、`scripts/regress.py` | **代码 + 离线**（19 项含夹具） | 不自动协调语言；维持二次 `patch` 不产文件的契约 |
+| 34 | 输出路径与输入路径通过 `samefile` / `normcase(realpath(abspath))` 比较；Windows 大小写别名、硬链接、符号链接均拒绝 | `bioskit.py`、`tools/lang.py` | **代码 + 离线**（手工验证） | 所有写入命令共用；输出不存在时走 fallback |
+| 35 | `role_hint` 的截断前缀优先级可能保守误拒 `--sku`：真实 77A model `PC-MKM21CZG4` 与序列号记录共享前缀；合成 9 字符截断 `PC-MKM21C` 被报 `likely serial (truncated)` | `SKILL.md` §4/§5、`FIELDS.md` SKU | **代码 + 离线**（合成） | 真实 79A 样本未观察到；`PC-MKM21CZG4` 是公开型号，按数据政策可引用；遇到时停下报告，不改守卫 |
+| 36 | 官方机型列表：Lenovo DS503907 列 M1UKT79A 机型；NEC 2019 C-4 e-manual 列 Mate/Mate J 型名；NEC 官网 BIOS 页当前列 M1UKT73A 而非 79A | `references/MODELS.md` | **官方**（2026-12-14 页面截图核对） | 只用于识别同平台硬件；仍以 `plan` 和实际 dump 为准 |
+| 37 | 共用官方 BIOS 升级工具/包 ≠ 同一主板：存在**单颗 16 MiB SPI** 与 **16 MiB + 8 MiB 双芯片**版本；本项目只用编程器整片读写单颗 16 MiB，`plan` 不能检测实物芯片数 | `SKILL.md` §1、`PLATFORM.md`、`README.md` | **作者陈述 / 项目边界** | 刷前由人类确认单芯片；不能把双芯片机器的 16 MiB 半片读取当作完整 dump |
+| 38 | 人类一表露要用本 skill，AI 的**第一条回复**就要求确认机器型号/BIOS 版本和芯片数量，并提供 `images/05-single-16m-chip.jpg`（单芯片机型示例；另一个焊盘为空） | `SKILL.md` §0/§1、`PLATFORM.md`、`SHOWCASE.md` | **作者要求 / 项目边界** | 16+8 双芯片对应位置两颗都装芯片；`plan` 不能替代实物确认 |
+| 39 | 设置项位置以对应真机截图为准；Chipset 在**设备菜单底部**，多显示支持在设备→显示菜单，三开关在高级菜单首页，身份在主菜单→系统概述；AI 回答位置时必须随附对应图片 | `SKILL.md` §4.1、`SHOWCASE.md`、`images/` | **真机截图** | 文字随 BIOS 语言/版本可能变；不能只凭文字描述位置 |
+| 40 | 回答设置位置但包内无对应截图时，AI 必须直说不知道精确位置；可联网搜索并标注“可能位置/未验证”，不得编造/借用图片，也不以“请人类拍照”替代回答；研发/调试/验收时人类拍照是重要证据，应主动请人类提供 | `SKILL.md` §4.2、`SHOWCASE.md` | **作者要求 / 项目边界** | 仅限“位置问答无图”场景；研发/验收不受此限 |
+| 41 | AI 可自主做只读调查、联网查资料、列方案和风险；软限制只能由人类具体授权；硬限制不能因口头授权或“双方都认为必须”而解除，需走新功能/新版本流程 | `SKILL.md` §1.1、包内 README 安全边界 | **作者要求 / 项目边界** | “AI 也觉得必要”不构成授权；拿不准按硬限制 |
+| 42 | 研发模式（`BIOS-Skill-Forge`）只在目标超出 NEC8 79A 单芯片范围、需要新 skill/新结构研究时，经人类明确同意后使用；本包不自动切换、不将研发结果直接并回 47 条表 | `SKILL.md` §7.1、README | **作者要求 / 项目边界** | 研发模式是独立元技能包；没有它时停下；普通 NEC8 任务不调用 |
+| 43 | 正常 NEC8 修改不需要 IFR；复核/重建 47 条表时用 `tools/ffsdiff.py` 导出 Setup，IFR 提取器的官方下载/用法见研发模式 Forge 的 `references/IFR.md`；本包不内置 IFRExtractor | `SKILL.md` §7.2、README | **作者要求 / 项目边界** | 不要因为没有 IFR 拒绝正常任务；也不要把复核变成绕门禁 |
+
+## 怎么用这一页
+
+- 引用某个行为之前，先看它在不在表里、是哪一档；
+- 标 **未验证** / **继承未查** 的，**只当作待办**：要么先验证，要么在交付时明确说"这条没验过"；
+- 发现表里没有的新断言，按同样格式补进来（并升版本）。
+
+## 已知的"继承未查"教训
+
+| 时间 | 断言 | 后来怎样 |
+|---|---|---|
+| v0.9.0 → v1.0.11 | "M920q 同 79A 但跨型号未确认" | 抄了 12 个版本；v1.0.12 联网查到联想官方包覆盖 M720/M920 |
+| v0.9.x → v1.0.5 | "B 模式"（内部编号） | v0.9.20 才定义、v0.9.21 改名"修改-劫持模式" |
+| v0.9.x → v1.0.5 | "等长 = 槽宽一致" | v1.0.6 纠正为"旧文本字符数" |
+| v0.9.0 → v1.0.1 | 若干"被删掉的工作机制" | v1.0.2 补回 `INTERNALS.md` |

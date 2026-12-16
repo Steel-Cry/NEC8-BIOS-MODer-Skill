@@ -1,0 +1,26 @@
+{
+  "schema": "bios-patch-table/1",
+  "platform": "{{platform-id}}",
+  "firmware_version": "{{version}}",
+  "chip": "{{chip-count-and-size}}",
+  "setup_guid": "{{setup-module-guid}}",
+  "target_scope": "{{what-patch-is-allowed-to-touch}}",
+  "frozen": [
+    "{{frozen-region-or-table}}"
+  ],
+  "edits": [
+    {
+      "id": "E001",
+      "kind": "visibility",
+      "offset": "0x{{pe32-offset}}",
+      "width": 1,
+      "old": "0x{{old-byte}}",
+      "new": "0x{{new-byte}}",
+      "description": "{{what-this-change-does}}",
+      "reason": "{{why-this-is-needed}}",
+      "evidence": "{{IFR/diff/hardware/claim-id}}",
+      "status": "{{proposed|offline-tested|hardware-tested|rejected}}",
+      "notes": "{{risks/limits}}"
+    }
+  ]
+}
