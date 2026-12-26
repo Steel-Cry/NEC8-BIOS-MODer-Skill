@@ -1,0 +1,5 @@
+v0.2.3
+Author: @Steel_Cry
+BIOS Skill Forge - research mode (研发模式) meta-skill for building platform-specific BIOS modification skills
+2026-12-26
+status: v0.2.3 syncs the NEC8 reference to v1.3.0d; no methodology change; v0.2.2d synced to v1.2.0d and added the no-live language-template note; v0.2.2b added LICENSE (CC BY-NC-SA 4.0); v0.2.2a adds reliability/applicability guidance; v0.2.2 added author credit @Steel_Cry; v0.2.1 corrected HP extraction provenance; v0.2.0 methodology remains

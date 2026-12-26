@@ -70,6 +70,12 @@ It provides 3MF files, STEP files, and a .sldprt source file made in Solidworks 
 
 ![White 3D-printed Tiny5 top cover installed, with honeycomb ventilation openings](images/tiny5-3d-printed-top-cover.jpg)
 
+## 进 BIOS / Entering BIOS
+
+联想和 NEC 机型的进 BIOS 方式不同；开机时同时按 F1、F2，确保正常进入 BIOS。
+
+Lenovo and NEC machines use different keys to enter the BIOS; press F1 and F2 together at boot to reliably enter the BIOS.
+
 ## 许可 / License
 
 除另有说明外，本仓库的原创文档、图片和脚本采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可。第三方内容（例如 NEC/Lenovo 官方 BIOS/固件、包内 `recovery/` 底包所含的厂商固件、MakerWorld 项目文件）不在本许可范围内，遵循其各自的条款。使用前请同时遵守包内文档的风险与安全说明。

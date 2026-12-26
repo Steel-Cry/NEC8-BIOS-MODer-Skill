@@ -1,0 +1,5 @@
+v1.3.0d
+Author: @Steel_Cry
+DeepSeek V4.1-Flash-1214 (maintenance; v1.1.0 baseline by DeepSeek V4.1-Flash-1017)
+2026-12-26
+status: v1.3.0d - version bump from v1.2.0d; carries the v1.2.0c OEM hint / NEC SerialNUM scope / BIOS-entry docs and the v1.2.0d real-machine evidence for template-only language switching; synced with BIOS-Skill-Forge v0.2.3; no 47-edit table / recovery image / CLI changes; on-machine verification is still incomplete and open for the community
