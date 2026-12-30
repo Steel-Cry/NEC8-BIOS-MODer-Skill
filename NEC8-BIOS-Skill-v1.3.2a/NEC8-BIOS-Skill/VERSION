@@ -1,0 +1,5 @@
+v1.3.2a
+Author: @Steel_Cry
+DeepSeek V4.1-Flash-1214 (maintenance; v1.1.0 baseline by DeepSeek V4.1-Flash-1017)
+2026-12-30
+status: v1.3.2a - release build. Code and documentation are the v1.3.1g content; this bump updates release metadata only. Includes the SerialNUM source/write-scope fix, the P1 rule batch and the remaining P2 cleanup; preflight/selftest/regress are 21/8/36; no 47-edit table / recovery image / patch or language logic changes; on-machine verification is still incomplete and open for the community

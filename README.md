@@ -8,5 +8,5 @@
 
 This repository's documentation is in [ReadMe_For_Human.md](ReadMe_For_Human.md) (Chinese and English, paragraph by paragraph).
 
-- **主包 / Main pack**：[NEC8-BIOS-Skill-v1.3.0d/](NEC8-BIOS-Skill-v1.3.0d/)
+- **主包 / Main pack**：[NEC8-BIOS-Skill-v1.3.2a/](NEC8-BIOS-Skill-v1.3.2a/)
 - **辅助研发包 / Companion R&D pack**：[BIOS-Skill-Forge-v0.2.3/](BIOS-Skill-Forge-v0.2.3/)
